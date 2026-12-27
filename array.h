@@ -2,7 +2,6 @@
 #define ARRAY_H
 
 #include <stdlib.h>
-// #include <string.h>
 
 /// Creates a new typedef for a dynamic array struct with elements of the 
 /// given type. It is defined as the provided name.
@@ -10,7 +9,7 @@
 /// @param name The name of the array type.
 #define array_define(type, name) \
     typedef struct { \
-        type   *items; \
+        type   *at; \
         size_t count; \
         size_t capacity; \
     } name
@@ -24,15 +23,15 @@
         if((array).count >= (array).capacity) { \
             if((array).capacity == 0) (array).capacity = 256; \
             else (array).capacity *= 2; \
-            (array).items = realloc((array).items, \
-                (array).capacity*sizeof(*(array).items)); \
+            (array).at = realloc((array).at, \
+                (array).capacity*sizeof(*(array).at)); \
         } \
-        (array).items[(array).count++] = (element); \
+        (array).at[(array).count++] = (element); \
     } while(0)
 
 #define array_free(array) \
     do { \
-        free((array).items); \
+        free((array).at); \
     } while(0)
 
 #endif //ARRAY_H
